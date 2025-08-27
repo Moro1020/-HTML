@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML基础教程</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #8ddfb6 0%, #78a6f5 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background: #e77cde;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .card-content {
+            padding: 25px;
+        }
+        
+        .example {
+            background: #f8f9fa;
+            border-left: 4px solid #2575fc;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .preview {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .note {
+            background: #fff4e6;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+        
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .tag {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            flex: 1;
+            min-width: 200px;
+            max-width: 300px;
+        }
+        
+        .tag h3 {
+            color: #2575fc;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .tag-preview {
+            min-height: 60px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        footer {
+            text-align: center;
+            color: white;
+            padding: 30px 0;
+            margin-top: 40px;
+            font-size: 1.1rem;
+        }
+        
+        .code {
+            font-family: 'Courier New', monospace;
+            background: #2b2b2b;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .login-form {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #fff;
+            padding: 32px 28px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(40, 80, 200, 0.18);
+            border: none;
+            min-width: 320px;
+            z-index: 1000;
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -60%);}
+            to   { opacity: 1; transform: translate(-50%, -50%);}
+        }
+        .login-form h2 {
+            margin-top: 0;
+            margin-bottom: 18px;
+            font-size: 1.5rem;
+            color: #2575fc;
+            text-align: center;
+        }
+        .login-form label {
+            display: block;
+            margin-bottom: 6px;
+            color: #333;
+            font-size: 1rem;
+        }
+        .login-form input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 18px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+        .login-form input:focus {
+            border-color: #2575fc;
+            outline: none;
+        }
+        .login-form button {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #2575fc 0%, #6a11cb 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .login-form button:hover {
+            background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+        }
+        .login-form #closeButton {
+            background: #e77cde;
+            color: #fff;
+            margin-top: 0;
+        }
+        .login-form #closeButton:hover {
+            background: #c94fc9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-code"></i>
+            </div>
+            <h1>HTML基础教程</h1>
+            <p>学习构建网页的基础知识 - 从基础标签到完整页面结构</p>
+        </header>
+        
+        <div class="grid">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-heading"></i> 标题标签
+                </div>
+                <div class="card-content">
+                    <p>HTML提供了6级标题，从&lt;h1&gt;到&lt;h6&gt;，大小依次递减。</p>
+                    
+                    <div class="example">
+                        <h1>这是h1标题</h1>
+                        <h2>这是h2标题</h2>
+                        <h3>这是h3标题</h3>
+                        <h4>这是h4标题</h4>
+                        <h5>这是h5标题</h5>
+                        <h6>这是h6标题</h6>
+                    </div>
+                    
+                    <div class="code">
+                        &lt;h1&gt;这是h1标题&lt;/h1&gt;<br>
+                        &lt;h2&gt;这是h2标题&lt;/h2&gt;<br>
+                        &lt;h3&gt;这是h3标题&lt;/h3&gt;<br>
+                        &lt;h4&gt;这是h4标题&lt;/h4&gt;<br>
+                        &lt;h5&gt;这是h5标题&lt;/h5&gt;<br>
+                        &lt;h6&gt;这是h6标题&lt;/h6&gt;
+                    </div>
+                    
+                    <div class="note">
+                        <i class="fas fa-lightbulb"></i> 提示：一个页面最好只使用一个h1标签，这有助于SEO。
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-paragraph"></i> 文本格式化
+                </div>
+                <div class="card-content">
+                    <p>HTML提供了多种文本格式化标签，用于强调或区分文本。</p>
+                    
+                    <div class="preview">
+                        <p><b>加粗文本</b> - 使用&lt;b&gt;标签</p>
+                        <p><i>斜体文本</i> - 使用&lt;i&gt;标签</p>
+                        <p><u>下划线文本</u> - 使用&lt;u&gt;标签</p>
+                        <p><s>删除线文本</s> - 使用&lt;s&gt;标签</p>
+                        <p><mark>标记文本</mark> - 使用&lt;mark&gt;标签</p>
+                        <p><small>小号文本</small> - 使用&lt;small&gt;标签</p>
+                    </div>
+                    
+                    <div class="code">
+                        &lt;p&gt;&lt;b&gt;加粗文本&lt;/b&gt;&lt;/p&gt;<br>
+                        &lt;p&gt;&lt;i&gt;斜体文本&lt;/i&gt;&lt;/p&gt;<br>
+                        &lt;p&gt;&lt;u&gt;下划线文本&lt;/u&gt;&lt;/p&gt;<br>
+                        &lt;p&gt;&lt;s&gt;删除线文本&lt;/s&gt;&lt;/p&gt;<br>
+                        &lt;p&gt;&lt;mark&gt;标记文本&lt;/mark&gt;&lt;/p&gt;<br>
+                        &lt;p&gt;&lt;small&gt;小号文本&lt;/small&gt;&lt;/p&gt;
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-list"></i> 列表标签
+                </div>
+                <div class="card-content">
+                    <p>HTML支持有序列表和无序列表，用于展示项目列表。</p>
+                    
+                    <div class="preview" style="display: flex; justify-content: space-around;">
+                        <div>
+                            <h4>无序列表</h4>
+                            <ul>
+                                <li>列表项目 1</li>
+                                <li>列表项目 2</li>
+                                <li>列表项目 3</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>有序列表</h4>
+                            <ol>
+                                <li>列表项目 1</li>
+                                <li>列表项目 2</li>
+                                <li>列表项目 3</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <div class="code">
+                        &lt;ul&gt;<br>
+                        &nbsp;&nbsp;&lt;li&gt;列表项目 1&lt;/li&gt;<br>
+                        &nbsp;&nbsp;&lt;li&gt;列表项目 2&lt;/li&gt;<br>
+                        &nbsp;&nbsp;&lt;li&gt;列表项目 3&lt;/li&gt;<br>
+                        &lt;/ul&gt;<br><br>
+                        
+                        &lt;ol&gt;<br>
+                        &nbsp;&nbsp;&lt;li&gt;列表项目 1&lt;/li&gt;<br>
+                        &nbsp;&nbsp;&lt;li&gt;列表项目 2&lt;/li&gt;<br>
+                        &nbsp;&nbsp;&lt;li&gt;列表项目 3&lt;/li&gt;<br>
+                        &lt;/ol&gt;
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tags-container">
+            <div class="tag">
+                <h3><i class="fas fa-link"></i> 链接标签</h3>
+                <div class="tag-preview">
+                  <a href="http://github.com">这是一个网址链接标签</a>
+                </div>
+                <div class="code">
+                    &lt;a href="https://example.com"&gt;链接文本&lt;/a&gt;
+                </div>
+            </div>
+            
+            <div class="tag">
+                <h3><i class="fas fa-image"></i> 图片标签</h3>
+                <div class="tag-preview">
+                    <img src="25082702.jpg" alt="图片无法显示" width="190" height="160">
+                </div>
+                <div class="code">
+                    &lt;img src="image.jpg" alt="图片描述"&gt;
+                </div>
+            </div>
+            
+            <div class="tag">
+                <h3><i class="fas fa-table"></i> 表格标签</h3>
+                <div class="tag-preview">
+                    <div style="font-size: 0.8rem;">
+                        <table border="1" style="border-collapse: collapse; width: 100%;">
+                            <tr>
+                                <th style="padding: 5px;">表头1</th>
+                                <th style="padding: 5px;">表头2</th>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px;">数据1</td>
+                                <td style="padding: 5px;">数据2</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="code">
+                    &lt;table&gt;<br>
+                    &nbsp;&nbsp;&lt;tr&gt;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&lt;th&gt;表头1&lt;/th&gt;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&lt;th&gt;表头2&lt;/th&gt;<br>
+                    &nbsp;&nbsp;&lt;/tr&gt;<br>
+                    &nbsp;&nbsp;&lt;tr&gt;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&lt;td&gt;数据1&lt;/td&gt;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&lt;td&gt;数据2&lt;/td&gt;<br>
+                    &nbsp;&nbsp;&lt;/tr&gt;<br>
+                    &lt;/table&gt;
+                </div>
+            </div>
+        </div>
+        
+<br>
+<br>
+
+        <div class="grid">
+            <!-- 视频标签 -->
+            <div class="card">
+                <div class="card-header" style="background: #e77cde">
+                    <i class="fas fa-play-circle" style="color: #ffffff;"></i> 视频标签
+                </div>
+                <div class="card-content">
+                    <p>使用 <code>&lt;video&gt;</code> 标签可以在网页中嵌入和播放视频文件。</p>
+                    <div class="preview" style="background: #333; color: #fff;">
+                        &lt;video width="宽" height="高" controls&gt;<br>
+                        &nbsp;&nbsp;&lt;source src="Mp4文件" type="video/mp4"&gt;<br>
+                        &nbsp;&nbsp;提示文本<br>
+                        &lt;/video&gt;
+                    </div>
+                    <hr style="margin: 15px 0;">
+                    <div class="example" style="text-align: center;">
+                        <video width="320" height="180" controls style="border-radius: 8px; box-shadow: 0 2px 8px #2575fc33;">
+                            <source src="111.MP4" type="video/mp4">
+                            您的浏览器不支持 video 标签。
+                        </video>
+                    </div>
+                </div>
+            </div>
+            <!-- 广告位 -->
+            <div class="card">
+                <div class="card-header" style="background: #e77cde">
+                    <i class="fas fa-bullhorn" style="color: #ffffff;"></i> 广告位
+                </div>
+                <div class="card-content">
+                    <p>广告位招租，请联系 <b>QQ3835852385</b></p>
+                    <hr style="margin: 15px 0;">
+                    <div class="example" style="text-align: center;">
+                        <span style="display: inline-block; background: #f8f9fa; color: #e77cde; padding: 18px 32px; border-radius: 8px; font-size: 1.2rem; font-weight: bold; margin-bottom: 10px;">
+                            <i class="fas fa-ad"></i> 广告展示区一
+                        </span>
+                        <br>
+                        <span style="display: inline-block; background: #fffbe6; color: #ffb347; padding: 18px 32px; border-radius: 8px; font-size: 1.2rem; font-weight: bold; margin-bottom: 10px;">
+                            <i class="fas fa-ad"></i> 广告展示区二
+                        </span>
+                        <br>
+                        <span style="display: inline-block; background: #e9f7fe; color: #78a6f5; padding: 18px 32px; border-radius: 8px; font-size: 1.2rem; font-weight: bold;">
+                            <i class="fas fa-ad"></i> 广告展示区三
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <!-- 音频标签 -->
+            <div class="card">
+                <div class="card-header" style="background: #e77cde">
+                    <i class="fas fa-volume-up" style="color: #ffffff;"></i> 音频标签
+                </div>
+                <div class="card-content">
+                    <p>使用 <code>&lt;audio&gt;</code> 标签可以在网页中嵌入和播放音频文件。</p>
+                    <div class="preview" style="background: #333; color: #fff;">
+                        &lt;audio src="音乐文件（MP3）" controls&gt;<br>
+                        &nbsp;&nbsp;提示文本<br>
+                        &lt;/audio&gt;
+                    </div>
+                    <hr style="margin: 15px 0;">
+                    <div class="example" style="text-align: center;">
+                        <audio src="4279480778.mp3" controls style="width: 90%;">
+                            您的浏览器不支持音频播放。
+                        </audio>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="note" style="text-align: center; font-size: 1rem;">
+            <i class="fas fa-info-circle"></i> 练习：尝试使用这些标签创建一个简单的个人简介页面，包含标题、文本、图片和链接。
+        </div>
+        <footer>
+            <p>© 2025 HTML基础教程 | 通过实践学习前端开发</p>
+            <p>本页面使用HTML5和CSS3构建</p>
+            <p>本页面由个人开发，切勿用于违法用途</p>
+        </footer>
+    </div>
+
+    <!-- 右上角赞赏图片（包裹超链接） -->
+    <a href="1.HTML" target="_blank" style="position: absolute; top: 30px; right: 30px; z-index: 99;">
+        <img src="25082703.jpg" alt="赞赏作者" style="width: 120px; height: 120px; border-radius: 12px; box-shadow: 0 4px 16px #2575fc33;">
+    </a>
+    <!-- 赞赏作者文字 -->
+    <p style="position: absolute; top: 160px; right: 30px; color: #2575fc; font-weight: bold; z-index: 99;">赞赏作者↑↑↑</p>
+
+    <!-- 用户登录链接 -->
+    <a href="用户登录.HTML" target="_blank" style="position: absolute; top: 200px; right: 30px; font-size: 1.1rem; color: #2575fc; text-decoration: none; z-index: 99;">
+        用户登录
+    </a>
